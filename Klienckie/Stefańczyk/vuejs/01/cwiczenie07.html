@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1 v-html="title"></h1>
+        <div :style="{ fontSize: fontSize + 'px', color: textColor, background: background }">element</div>
+
+        <h4>rozmiar czcionki: {{ fontSize }} px</h4>
+        <input type="range" v-model="fontSize" min="20" max="100">
+        <br>
+        <h4>kolor tła: {{ background }}</h4>
+
+        <input type="color" v-model="background">
+        <br>
+        <h4>kolor tekstu: {{ textColor }}</h4>
+
+        <input type="color" v-model="textColor">
+
+
+
+
+
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    title: "07",
+                    fontSize: "",
+                    background: "",
+                    textColor: "",
+
+                }
+            }
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

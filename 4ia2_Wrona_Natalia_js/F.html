@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // let a = 0
+        // let b = 1
+        // function fiboAsc(N) {
+        //     console.log(a)
+        //     console.log(b)
+        //     for (let i = 0; i < N - 2; i++) {
+        //         let c = a + b
+        //         console.log(c)
+        //         a = b
+        //         b = c
+        //     }
+        // }
+        // fiboAsc(6)
+
+
+        function fiboDesc(N) {
+            let a = 0
+            let b = 1
+            let fibo = []
+            fibo.push(a, b)
+            for (let i = 0; i < N - 2; i++) {
+                let c = a + b
+                fibo.push(c)
+                a = b
+                b = c
+            }
+            // console.log(fibo)
+            let fibodesc = []
+            for (let i = N - 1; i >= 0; i--) {
+                // console.log(fibodesc)
+
+                // console.log(fibo[i])
+                fibodesc.push(fibo[i])
+            }
+            console.log(fibodesc)
+        }
+        fiboDesc(20)
+
+    </script>
+</body>
+
+</html>

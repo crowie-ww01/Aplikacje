@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" name="" id="input" value="Ala ma kota, psa i chomika">
+    <input type="submit" name="" id="ok" value="ok">
+
+    <script>
+        document.getElementById("ok").addEventListener("click", function () {
+            let poprawnosc = ""
+
+            let input = document.getElementById("input").value
+            let slowa = input.split(" ")
+            console.log(slowa)
+            let html = ""
+            let random = 0
+            let kolejnosc = []
+            for (let i = 0; i < slowa.length; i++) {
+                random = Math.round(Math.random() * (slowa.length - 1))
+                while (kolejnosc.includes(random)) {
+                    random = Math.round(Math.random() * (slowa.length - 1))
+                }
+                kolejnosc.push(random)
+                console.log(kolejnosc)
+                let numer = random + 1
+                html += `<button value="${random}">[${numer}] ${slowa[random]}</button>`
+            }
+            document.body.innerHTML = html
+            let buttony = document.getElementsByTagName("button")
+            // console.log(buttony[0])
+            for (let button of buttony) {
+
+                // console.log(button)
+                button.addEventListener("click", function () {
+                    let val = parseInt(button.value) + 1
+                    if (val > buttony.length) {
+                        button.value = 1
+                    }
+                    else {
+                        button.value = val
+                    }
+                })
+                for (let i = 0; i < buttony.length; i++) {
+                    if (button.value == (i + 1)) {
+                        console.log("ok")
+                        poprawnosc = true
+                    }
+                }
+            }
+            if (poprawnosc) {
+                document.body.innerHTML += "<p>poprawnie</p>"
+            }
+        })
+    </script>
+</body>
+
+</html>

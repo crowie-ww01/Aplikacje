@@ -1,0 +1,20 @@
+<h4>Users</h4>
+<div class="container">
+    <h1>02: nedb - insert, sort</h1>
+    <form action="/handlebars" method="GET">
+        <input type="text" value="login" name="login">
+        <input type="text" value="password" name="password">
+        <input type="submit" value="zapisz">
+    </form>
+    <table>
+        <tr>
+            <th>Lp</th>
+            <th>login</th>
+            <th>password</th>
+
+        </tr>
+        {{#each user}}
+        <tr>{{login}}</tr>
+        {{/each}}
+    </table>
+</div>

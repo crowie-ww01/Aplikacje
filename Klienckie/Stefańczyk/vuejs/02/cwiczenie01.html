@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="../01/style.css">
+
+    <style>
+        body {
+            display: flex;
+            gap: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app1">
+        <h3>Część 1</h3>
+        <ul>
+            <li v-for="item in array">{{ item }}</li>
+        </ul>
+        <ul>
+            <li v-for="(item, i) in array2">{{i}}: {{ item }}</li>
+        </ul>
+        <ul>
+            <li v-for="(item, i) in arrayObjects">{{i}}: przedmiot: {{ item.subject }}, ocena: {{item.grade}}</li>
+        </ul>
+    </div>
+    <div id="app2">
+        <h3>Część 2</h3>
+
+        <ul>
+            <li v-for="(val, key) in object">{{ key }}: {{ val }}</li>
+        </ul>
+        <ul>
+            <li v-for="(val, key, index) in object">{{ index }} - {{ key }}: {{ val }}</li>
+        </ul>
+
+    </div>
+    <script>
+        const app1 = Vue.createApp({
+            data() {
+                return {
+                    array: ['Vue.js', 'Node.js', 'Express.js',],
+                    array2: ['JavaScript', 'TypeScript', 'Kotlin', 'Java'],
+                    arrayObjects: [
+                        { subject: 'INF.03', grade: 5 },
+                        { subject: 'INF.04', grade: 6 },
+                        { subject: 'Bazy danych', grade: 5 }
+                    ]
+                }
+            }
+        }).mount("#app1")
+        const app2 = Vue.createApp({
+            data() {
+                return {
+                    object: {
+                        host: 'localhost',
+                        port: 3000,
+                        db: 'PostgreSQL'
+                    }
+                }
+            }
+        }).mount("#app2")
+
+    </script>
+</body>
+
+</html>

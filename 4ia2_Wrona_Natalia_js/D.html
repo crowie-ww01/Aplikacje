@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <input type="text" id="input" value="jakis tam text sobie jest cos robi" disabled>
+
+    <script>
+        let input = document.getElementById("input").value
+        let znaki = input.split("")
+        console.log(znaki)
+
+
+        setInterval(() => {
+            let ostatnia = znaki[znaki.length - 1]
+
+            znaki.push(znaki[0])
+            znaki.shift()
+            // if (i < znaki.length) {
+            wynik = znaki.toString()
+
+            console.log(wynik.replace(",", ""))
+            document.getElementById("input").value = wynik
+            // }
+            // else {
+
+            // }
+        }, 500)
+    </script>
+</body>
+
+</html>
+
+<!-- 
+
+        setInterval(() => {
+
+        }, 500) -->
