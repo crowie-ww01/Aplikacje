@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function wypisz(tekst) {
+            const p = document.createElement("p");
+            p.textContent = tekst;
+            document.body.append(p);
+        }
+        const button = document.createElement("button");
+        button.textContent = "Pokaż markę";
+
+        const auto = {
+            marka: "Fiat",
+            rok: 2010,
+            opis: function () {
+                // console.log("test")
+                wypisz(this.marka + " z roku " + this.rok);
+            }
+
+        };
+        button.onclick = auto.opis;
+        document.body.append(button)
+
+    </script>
+</body>
+
+</html>

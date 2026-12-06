@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function wypisz(tekst) {
+            const p = document.createElement("p");
+            p.textContent = tekst;
+            document.body.append(p);
+        }
+        const lista = [
+            { marka: "Fiat", rok: 2010 },
+            { marka: "BWM", rok: 2020 },
+            { marka: "Opel", rok: 2015 },
+        ]
+        for (let i = 0; i < lista.length; i++) {
+            wypisz(lista[i].marka);
+        }
+    </script>
+</body>
+
+</html>

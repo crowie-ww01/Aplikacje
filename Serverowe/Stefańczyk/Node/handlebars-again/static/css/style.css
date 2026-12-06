@@ -1,0 +1,15 @@
+header {
+    background-color: rgb(41, 40, 40);
+    padding: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+
+}
+
+.title {
+    color: rgb(0, 110, 255);
+    margin-left: 60px;
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .naglowki {
+            background-color: rgb(43, 43, 82);
+            color: white;
+        }
+
+        .effect {
+            background-color: rgb(44, 166, 214);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <table id="tabela" border="1"></table>
+    <script src="./libs/jq.js"></script>
+    <script>
+        $(document).ready(function () {
+            const columns = ["produkt", "cena / szt", "ile", "wartość"]
+
+            const products = [
+                { price: "2.22", product: "kurtka" },
+                { price: "3.34", product: "szalik" },
+                { price: "4.44", product: "rękawiczki" },
+                { price: "5.55", product: "buty" },
+                { price: "6.66", product: "bluza" },
+                { price: "7.77", product: "coś na wieczór" },
+            ]
+            let koszt = 0
+            let ile = 0
+
+            let naglowki = "<tr>"
+            for (let i = 0; i < columns.length; i++) {
+                naglowki += `<th class="naglowki">${columns[i]}</th>`
+            }
+            naglowki += "</tr>"
+            $("#tabela").append(naglowki)
+            for (let i = 0; i < products.length; i++) {
+                let content = `<tr>
+                    <th>${products[i].product}</th>
+                    <th>${products[i].price}</th>
+                    <th><input type="range" min="0" max="5" id="${i}" value="0"></th>`
+                let wartosc = 0.00
+
+                content += `
+                    <th id="wartosc${i}">${wartosc.toFixed(2)}</th>
+                    </tr>`
+
+                $("#tabela").append(content)
+                $(`#${i}`).on("input", function () {
+                    let input = $(`#${i}`).val()
+                    wartosc = products[i].price * input
+                    console.log($(`#wartosc${i}`).text())
+                    $(`#wartosc${i}`).html(wartosc.toFixed(2))
+                    koszt = 0
+                    ile = 0
+                    for (let j = 0; j < products.length; j++) {
+                        console.log($(`#wartosc${j}`).text())
+                        koszt += Number($(`#wartosc${j}`).text())
+                        ile += parseInt($(`#${j}`).val())
+                        console.log(koszt.toFixed(2))
+                    }
+                    $(`#ile`).html(ile)
+                    $(`#koszt`).html(koszt.toFixed(2))
+
+
+                })
+            }
+            let foot = `<tr>
+                <th class="naglowki" colspan="2">RAZEM</th>
+                <th class="effect" id="ile">${ile}</th>
+                <th class="effect" id="koszt">${koszt}</th>
+
+                </tr>`
+
+            $("#tabela").append(foot)
+
+        })
+
+
+    </script>
+</body>
+
+</html>

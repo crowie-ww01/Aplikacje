@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const czlowiek = {
+            imie: "Maciej",
+            wzrost: 176,
+            cechy_os: {
+                mily: true,
+                zgryzliwy: true
+            },
+            0: "test",
+            krzyknij: function () {
+                console.log(czlowiek.imie);
+                console.log(this.imie); // prosze tak!!!
+            },
+            plyn: () => { // strzala nie zmienia kontekstu
+                console.log(this); // window
+            },
+            narodziny: function () {
+                const el = document.createElement("button");
+                el.innerText = this.imie
+
+
+
+                /*
+                el.onclick = (e) => {
+                                    console.log(this, e.target); // obiekt el
+                                e.target.innerText = this.cechy_os.zgryzliwy
+                }
+                                */
+
+                /*
+            const dys = this;
+            el.onclick = function () {
+                                    console.log(this, dys); // el ob
+                                this.innerText = dys.cechy_os.zgryzliwy
+            }
+                                */
+
+                el.onclick = function (e) {
+                    console.log(this, e.target); // ob el
+                    e.target.innerText = this.cechy_os.zgryzliwy
+                }.bind(this)
+
+
+                document.body.append(el);
+            }
+        }
+
+        console.log(czlowiek.wzrost, czlowiek.cechy_os.zgryzliwy);
+        console.log(czlowiek["0"])// .0 :(
+        czlowiek.krzyknij();
+        czlowiek.plyn();
+
+    </script>
+</head>
+
+<body onload="czlowiek.narodziny()">
+
+</body>
+
+</html>
