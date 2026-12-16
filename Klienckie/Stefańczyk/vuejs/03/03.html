@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="../01/style.css">
+    <style>
+        .active {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <h1>03. Events</h1>
+        <h2>dyrektywy v-on:click oraz v-on:keyup.enter</h2>
+        <li v-for="item in items" v-bind:class="{ 'active':item.checked}">
+            {{item.text}}<input type="checkbox" v-model="item.checked">
+        </li>
+        <input type="text" v-on:keyup.enter="addItem" v-model="text">
+        <button @click="addItem">Add Item</button>
+
+    </div>
+    <script>
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                    items: [
+                        { text: "element 1", checked: true },
+                        { text: "element 2", checked: false },
+                        { text: "element 3", checked: false },
+                    ],
+                    text: "dodaj element"
+                }
+            },
+
+            methods: {
+                addItem() {
+                    let item = { text: this.text, checked: false }
+                    this.items.push(item)
+
+
+                },
+
+            }
+
+
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

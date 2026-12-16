@@ -10,7 +10,6 @@ app.use(express.urlencoded({
 }));
 
 //hhh
-
 const hbs = create({
     defaultLayout: 'main.hbs', // Domyślny layout: views/layouts/main.hbs
     extname: '.hbs' // rozszerzenie plików szablonów
@@ -37,7 +36,9 @@ const context = {
         { title: "List" },
         { title: "Delete" },
         { title: "Edit" },
-    ]
+    ],
+
+
 }
 
 
@@ -51,7 +52,19 @@ app.get("/Add", function (req, res) {
     res.render('add.hbs', context);
 })
 app.get("/List", function (req, res) {
-    res.render('list.hbs', context);
+    coll1.find({}, function (err, docs) {
+        coll1.count({}, function (err, count) {
+            let lista = []
+            for (let i = 0; i < count; i++) {
+                // console.log(docs[i]._id)
+                lista.push(docs[i]._id)
+            }
+            console.log(lista)
+            res.render('list.hbs', { id: lista, navigation: context.navigation });
+        });
+    });
+
+
 })
 app.get("/Delete", function (req, res) {
     res.render('delete.hbs', context);
@@ -60,8 +73,23 @@ app.get("/Edit", function (req, res) {
     res.render('edit.hbs', context);
 })
 app.post("/Add", function (req, res) {
-    console.log(req.body)
-    res.render('add.hbs', context);
+    // console.log(req.body)
+    let modele = ["Fiat", "Astra", "SKoda"]
+    const doc = {
+        model: modele[Math.round(Math.random() * 3)],
+        ubezpieczenie: req.body.ubezpieczenie,
+        benzyna: req.body.benzyna,
+        uszkodzony: req.body.uszkodzony,
+        naped: req.body.naped,
+    }
+    let result = ""
+    coll1.insert(doc, function (err, newDoc) {
+        // console.log("dodano dokument (obiekt): ", newDoc, ", unikalne id dokumentu: ", newDoc._id)
+        console.log("new car (Model:", newDoc.model, ") with id =", newDoc._id, "added to database")
+
+
+        res.render('add.hbs', { id: "new car (Model: " + newDoc.model + ") with id = " + newDoc._id + " added to database", navigation: context.navigation });
+    });
 
 })
 

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="../01/style.css">
+
+</head>
+
+<body>
+    <div id="app">
+        <h1>01. Events - simple</h1>
+        <h2>events -> zapis zdarzenia</h2>
+        <p>Kliknij w diva</p>
+        <div @click="onClick">CLICK ME!</div>
+        <br>
+        <input type="checkbox" @click="onCheckbox">
+        <br>
+        <br>
+        <button @click="onButtonClick">KLIK +</button>
+        <br>
+        <br>
+        <button @click="onKlik">KLIK - </button>
+        <br>
+        <br>
+        <select @change="onChange">
+            <option>[wybierz]</option>
+            <option>option 1</option>
+            <option>option 2</option>
+        </select>
+        <br>
+        <br>
+        <input type="range" @input="onInput" min="0" max="100">
+    </div>
+    <script>
+        const app = Vue.createApp({
+
+            data() {
+                return {
+                    selected: "not selected",
+                    licznik: 0,
+                }
+            },
+
+            methods: {
+
+                onClick() {
+                    console.log("CLICK")
+                },
+                onButtonClick() {
+                    this.licznik++
+                    console.log(this.licznik)
+                },
+                onKlik() {
+                    this.licznik--
+                    console.log(this.licznik)
+                },
+                onChange(e) {
+                    console.log(e.target.value)
+                },
+
+                onCheckbox(e) {
+                    console.log(e.target.checked)
+                },
+                onInput(e) {
+                    console.log(e.target.value)
+                }
+            }
+
+
+        }).mount("#app")
+
+    </script>
+</body>
+
+</html>

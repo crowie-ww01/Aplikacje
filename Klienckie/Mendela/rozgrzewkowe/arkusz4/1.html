@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .powerCircle {
+            background-color: rgb(69, 97, 142);
+            height: 100px;
+            width: 100px;
+            border-radius: 100%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="body">
+    <div class="powerCircle" id="powerCircle">KULA</div>
+    <script>
+        let size = 100;
+        let timer;
+        let powrot;
+
+        let powerCircle = document.getElementById("powerCircle");
+        powerCircle.addEventListener("mousedown", function () {
+            clearInterval(powrot)
+            timer = setInterval(function () {
+                size += 1;
+                powerCircle.style.height = size + "px";
+                powerCircle.style.width = size + "px";
+                if (size == 220) {
+                    clearInterval(timer);
+                    powerCircle.innerText = "POWER MAX";
+                }
+            }, 100);
+
+        })
+        powerCircle.addEventListener("mouseup", function () {
+            clearInterval(timer);
+            if (size > 100) {
+                powrot = setInterval(function () {
+                    if (size == 100) {
+                        clearInterval(powrot)
+                    }
+                    size -= 1;
+                    powerCircle.style.height = size + "px";
+                    powerCircle.style.width = size + "px";
+                }, 100);
+            }
+
+        })
+    </script>
+</body>
+
+</html>
