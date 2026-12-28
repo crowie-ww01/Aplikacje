@@ -6,6 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
+        @font-face {
+            font-family: 'Henny Penny';
+            font-style: normal;
+            font-weight: 400;
+            src: url(https://fonts.gstatic.com/s/hennypenny/v18/wXKvE3UZookzsxz_kjGSfPQtvXI.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
+        * {
+            font-family: 'Henny Penny';
+
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        button {
+            background-color: unset;
+            border-radius: 10px;
+            border: 1.6px solid black;
+        }
+
+        input {
+            width: 30px;
+        }
+
         td {
             width: 20px;
             height: 20px;
@@ -41,7 +70,7 @@
 
 <body>
     <script>
-        let ileBomb = 10
+        let ileBomb = 0
         document.addEventListener("contextmenu", function (event) {
             event.preventDefault()
         })
@@ -49,38 +78,51 @@
         function init() {
             const container = document.createElement("div");
             container.id = "container";
-            const txt = document.createTextNode("Wpisz rozmiar planszy: ");
-            const input = document.createElement("input");
-            input.id = 'rozmiar'
-            input.value = 10
+            const Height = document.createTextNode("Height: ");
+            const inputHeight = document.createElement("input");
+            const Width = document.createTextNode("Width: ");
+            const inputWidth = document.createElement("input");
+            const Mines = document.createTextNode("Mines: ");
+            const inputMines = document.createElement("input");
+            const br = document.createElement("br")
+            const br2 = document.createElement("br")
+            const br3 = document.createElement("br")
+
+            inputHeight.id = 'wysokosc'
+            // inputHeight.value = 10
+            inputWidth.id = 'szerokosc'
+            // inputWidth.value = 10
+            inputMines.id = 'miny'
+            // inputMines.value = 10
             const button = document.createElement("button");
             button.innerText = "GENERUJ"
             button.onclick = () => {
-                if (!isNaN(input.value)) {
+                if (!isNaN(inputHeight.value) && !isNaN(inputWidth.value) && !isNaN(inputMines.value)) {
+                    ileBomb = inputMines.value
                     gameArray = [];
                     document.getElementById("container").innerHTML = ""
-                    generateArray(input.value);
+                    generateArray(inputHeight.value, inputWidth.value);
                 }
-                else alert("wpisz liczbę");
+                else alert("wpisz liczby");
             }
-            document.body.append(txt, input, button, container);
+            document.body.append(Height, inputHeight, br, Width, inputWidth, br2, Mines, inputMines, br3, button, container);
         }
-        function generateArray(gridSize) {
-            for (let i = 0; i < gridSize; i++) {
-                gameArray[i] = []
-                for (let j = 0; j < gridSize; j++) {
-                    gameArray[i][j] = 0
+        function generateArray(height, width) {
+            for (let x = 0; x < width; x++) {
+                gameArray[x] = []
+                for (let y = 0; y < height; y++) {
+                    gameArray[x][y] = 0
                 }
             }
-            shuffleBombs(gridSize, ileBomb); // wartosc z inputa
+            shuffleBombs(height, width, ileBomb); // wartosc z inputa
         }
-        function shuffleBombs(gridSize, bombCount) {
+        function shuffleBombs(height, width, bombCount) {
             let bombsGenerated = 0;
             while (bombsGenerated < bombCount) {
-                const x = Math.floor(Math.random() * gridSize);
-                const y = Math.floor(Math.random() * gridSize);
-                if (gameArray[y][x] == 0) {
-                    gameArray[y][x] = 1;
+                const x = Math.floor(Math.random() * width);
+                const y = Math.floor(Math.random() * height);
+                if (gameArray[x][y] == 0) {
+                    gameArray[x][y] = 1;
                     bombsGenerated++;
                 }
             }
@@ -90,12 +132,12 @@
         function generateTable() {
             const table = document.createElement("table");
             table.border = "1";
-            for (let i = 0; i < gameArray.length; i++) {
+            for (let row = 0; row < gameArray[0].length; row++) {
                 const tr = document.createElement("tr")
-                for (let j = 0; j < gameArray[i].length; j++) {
+                for (let column = 0; column < gameArray.length; column++) {
                     const td = document.createElement("td");
-                    td.setAttribute("data-x", j);
-                    td.setAttribute("data-y", i);
+                    td.setAttribute("data-x", column);
+                    td.setAttribute("data-y", row);
                     td.className = "cover";
 
                     td.addEventListener("mouseup", function (event) {
