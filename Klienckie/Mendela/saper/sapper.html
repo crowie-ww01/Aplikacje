@@ -35,9 +35,15 @@
             width: 30px;
         }
 
+        .menu {
+            padding: 5px;
+        }
+
         td {
+            font-size: 10px;
             width: 20px;
             height: 20px;
+            text-align: center;
         }
 
         .cover {
@@ -69,6 +75,18 @@
 </head>
 
 <body>
+    <div class="menu">
+        Height:
+        <input type="number" name="" id="wysokosc">
+    </div>
+    <div class="menu">
+        Width:
+        <input type="number" name="" id="szerokosc">
+    </div>
+    <div class="menu">
+        Mines:
+        <input type="number" name="" id="miny">
+    </div>
     <script>
         let ileBomb = 0
         document.addEventListener("contextmenu", function (event) {
@@ -78,34 +96,60 @@
         function init() {
             const container = document.createElement("div");
             container.id = "container";
-            const Height = document.createTextNode("Height: ");
-            const inputHeight = document.createElement("input");
-            const Width = document.createTextNode("Width: ");
-            const inputWidth = document.createElement("input");
-            const Mines = document.createTextNode("Mines: ");
-            const inputMines = document.createElement("input");
-            const br = document.createElement("br")
-            const br2 = document.createElement("br")
-            const br3 = document.createElement("br")
+            // const Height = document.createTextNode("Height: ");
+            // const inputHeight = document.createElement("input");
+            // const Width = document.createTextNode("Width: ");
+            // const inputWidth = document.createElement("input");
+            // const Mines = document.createTextNode("Mines: ");
+            // const inputMines = document.createElement("input");
+            // const br = document.createElement("br")
+            // const br2 = document.createElement("br")
+            // const br3 = document.createElement("br")
 
-            inputHeight.id = 'wysokosc'
+            // inputHeight.id = 'wysokosc'
             // inputHeight.value = 10
-            inputWidth.id = 'szerokosc'
+            // inputWidth.id = 'szerokosc'
             // inputWidth.value = 10
-            inputMines.id = 'miny'
+            // inputMines.id = 'miny'
             // inputMines.value = 10
             const button = document.createElement("button");
+            const br = document.createElement("br")
             button.innerText = "GENERUJ"
             button.onclick = () => {
-                if (!isNaN(inputHeight.value) && !isNaN(inputWidth.value) && !isNaN(inputMines.value)) {
-                    ileBomb = inputMines.value
-                    gameArray = [];
-                    document.getElementById("container").innerHTML = ""
-                    generateArray(inputHeight.value, inputWidth.value);
+                let height = document.getElementById("wysokosc").value
+                let width = document.getElementById("szerokosc").value
+                let mines = document.getElementById("miny").value
+                // if (!isNaN(inputHeight.value) && !isNaN(inputWidth.value) && !isNaN(inputMines.value)) {
+                //     if (inputMines.value > inputHeight.value * inputWidth.value) {
+                //         alert("Podaj prawidłową wartość dla min")
+                //     } else {
+                //         ileBomb = inputMines.value
+                //         gameArray = [];
+                //         document.getElementById("container").innerHTML = ""
+                //         generateArray(inputHeight.value, inputWidth.value);
+                //     }
+                // }
+                // else alert("wpisz liczby");
+                if (!isNaN(height) && !isNaN(width) && !isNaN(mines)) {
+                    if (height >= 0 && width >= 0 && mines >= 0) {
+                        if (mines > height * width) {
+                            alert("Podaj prawidłową wartość")
+                        } else {
+                            ileBomb = mines
+                            gameArray = [];
+                            document.getElementById("container").innerHTML = ""
+                            generateArray(height, width);
+                        }
+                    }
+                    else {
+                        alert("Podaj prawidłowe wartości")
+                    }
                 }
                 else alert("wpisz liczby");
             }
-            document.body.append(Height, inputHeight, br, Width, inputWidth, br2, Mines, inputMines, br3, button, container);
+            // document.body.append(Height, inputHeight, br, Width, inputWidth, br2, Mines, inputMines, br3, button, container);
+            document.body.append(button, br, container);
+
         }
         function generateArray(height, width) {
             for (let x = 0; x < width; x++) {
