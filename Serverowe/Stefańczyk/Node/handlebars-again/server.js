@@ -27,8 +27,6 @@ const coll1 = new Datastore({
     autoload: true
 });
 
-
-
 const context = {
     navigation: [
         { title: "Cars" },
@@ -41,7 +39,6 @@ const context = {
 
 }
 
-
 app.get("/", function (req, res) {
     res.render('index.hbs', context);
 })
@@ -53,30 +50,32 @@ app.get("/Add", function (req, res) {
 })
 app.get("/List", function (req, res) {
     coll1.find({}, function (err, docs) {
-        coll1.count({}, function (err, count) {
-            let lista = []
-            for (let i = 0; i < count; i++) {
-                // console.log(docs[i]._id)
-                lista.push(docs[i]._id)
-            }
-            console.log(lista)
-            res.render('list.hbs', { id: lista, navigation: context.navigation });
+        res.render("list.hbs", {
+            cars: docs,
+            navigation: context.navigation
         });
     });
-
-
-})
+});
+// })
 app.get("/Delete", function (req, res) {
-    res.render('delete.hbs', context);
+    coll1.find({}, function (err, docs) {
+        res.render("delete.hbs", {
+            cars: docs,
+            navigation: context.navigation
+        });
+    });
+    // res.render('delete.hbs', context);
 })
 app.get("/Edit", function (req, res) {
     res.render('edit.hbs', context);
 })
 app.post("/Add", function (req, res) {
     // console.log(req.body)
+    let modelNumber = Math.round(Math.random() * 2)
+    console.log(modelNumber)
     let modele = ["Fiat", "Astra", "SKoda"]
     const doc = {
-        model: modele[Math.round(Math.random() * 3)],
+        model: modele[modelNumber],
         ubezpieczenie: req.body.ubezpieczenie,
         benzyna: req.body.benzyna,
         uszkodzony: req.body.uszkodzony,
@@ -92,7 +91,54 @@ app.post("/Add", function (req, res) {
     });
 
 })
+app.post("/Delete", function (req, res) {
+    let usun = req.body.id
+    console.log(usun)
+    coll1.remove({ _id: usun }, {}, function (err, numRemoved) {
+        console.log("usunięto dokumentów: ", numRemoved)
+    });
+    coll1.find({}, function (err, docs) {
+        res.render("delete.hbs", {
+            cars: docs,
+            navigation: context.navigation
+        });
+    });
 
+
+})
+app.post("/DeleteMulti", function (req, res) {
+    let usun = req.body.ok
+    console.log(usun)
+    if (usun[0].length > 1) {
+
+        for (let i = 0; i < usun.length; i++) {
+            console.log(usun[i])
+
+            coll1.remove({ _id: usun[i] }, {}, function (err, numRemoved) {
+            });
+        }
+    }
+    else {
+        coll1.remove({ _id: usun }, {}, function (err, numRemoved) {
+            console.log("usunięto dokumentów: ", numRemoved)
+        });
+    }
+    coll1.find({}, function (err, docs) {
+        res.render("delete.hbs", {
+            cars: docs,
+            navigation: context.navigation
+        });
+    });
+
+
+})
+app.post("/DeleteAll", function (req, res) {
+    coll1.remove({}, { multi: true }, function (err, numRemoved) {
+        console.log("usunięto wszystkie dokumenty: ", numRemoved)
+    });
+    res.send("usunięto wszystko")
+
+})
 
 
 

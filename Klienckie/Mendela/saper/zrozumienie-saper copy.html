@@ -38,7 +38,7 @@
             button.onclick = () => {
                 if (!isNaN(input.value)) {
                     gameArray = [];
-                    // generateArray(input.value);
+                    generateArray(input.value);
                 }
                 else alert("wpisz liczbę");
             }
@@ -79,7 +79,7 @@
                     td.className = "cover";
                     td.onclick = function () {
                         td.classList.remove("cover");
-                        // console.table(gameArray)
+                        console.table(gameArray)
                         // console.log(this.dataset.x, this.dataset.y); // <td data-x="" data-y=""
                         // this.style.backgroundColor = "pink";
                         const x = parseInt(this.dataset.x)

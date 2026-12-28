@@ -1,4 +1,36 @@
 <p class="title">list car page</p>
-{{#each id}}
+{{!-- {{#each id}}
 <p>{{lista}}</p>
-{{/each}}
+{{/each}} --}}
+<table class="cars-table">
+    <thead>
+        <tr>
+            <th>_id</th>
+            <th>model</th>
+            <th>ubezpieczony</th>
+            <th>benzyna</th>
+            <th>uszkodzony</th>
+            <th>naped4x4</th>
+            <th>info</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each cars}}
+        <tr>
+            <td>{{this._id}}</td>
+            <td>{{this.model}}</td>
+            <td>{{#if this.ubezpieczenie}}TAK{{else}}NIE{{/if}}</td>
+            <td>{{#if this.benzyna}}TAK{{else}}NIE{{/if}}</td>
+            <td>{{#if this.uszkodzony}}TAK{{else}}NIE{{/if}}</td>
+            <td>{{#if this.naped}}TAK{{else}}NIE{{/if}}</td>
+            <td><button name="usun" class="info" onclick="alert(
+`id: {{this._id}} 
+Model: {{this.model}}
+ubezpieczony: {{#if this.ubezpieczenie}}TAK{{else}}NIE{{/if}}
+benzyna: {{#if this.benzyna}}TAK{{else}}NIE{{/if}}
+uszkodzony: {{#if this.uszkodzony}}TAK{{else}}NIE{{/if}}
+naped4x4: {{#if this.naped}}TAK{{else}}NIE{{/if}}`)">INFO</button></td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

@@ -1,0 +1,46 @@
+<p class="title">delete car page</p>
+
+<form action="/DeleteAll" method="POST">
+    <input type="submit" name="" id="" value="usun wsystkie">
+</form>
+<form action="/DeleteMulti" method="POST">
+
+    <input type="submit" name="" id="" value="usun wybrane">
+
+    <table class="cars-table">
+        <thead>
+            <tr>
+                <th>_id</th>
+                <th>model</th>
+                <th>ubezpieczony</th>
+                <th>benzyna</th>
+                <th>uszkodzony</th>
+                <th>naped4x4</th>
+                <th>info</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            {{#each cars}}
+            <tr>
+                <td>{{this._id}}</td>
+                <td>{{this.model}}</td>
+                <td>{{#if this.ubezpieczenie}}TAK{{else}}NIE{{/if}}</td>
+                <td>{{#if this.benzyna}}TAK{{else}}NIE{{/if}}</td>
+                <td>{{#if this.uszkodzony}}TAK{{else}}NIE{{/if}}</td>
+                <td>{{#if this.naped}}TAK{{else}}NIE{{/if}}</td>
+                <td>
+                    {{!-- <button class="info" onclick="alert('usunięto {{this._id}}')" value="DELETE">DELETE</button>
+                    --}}
+                    <form action="/Delete" method="POST">
+                        <input type="text" hidden name="id" id="id" value={{this._id}}>
+                        <input type="submit" value="DELETE" class="info" onclick="alert('usunięto {{this._id}}')">
+                    </form>
+                </td>
+                <td><input type="checkbox" name="ok" id="ok" value={{this._id}}></td>
+            </tr>
+            {{/each}}
+
+        </tbody>
+    </table>
+</form>

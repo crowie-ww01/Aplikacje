@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        td {
+            width: 20px;
+            height: 20px;
+        }
+
+        .cover {
+            background-image: url("klepa.PNG");
+            background-size: cover;
+            color: rgba(0, 0, 0, 0);
+        }
+
+        .bomba {
+            background-image: url("bomb.PNG");
+            background-size: cover;
+        }
+
+        .pbomba {
+            background-image: url("pbomb.PNG");
+            background-size: cover;
+        }
+
+        .flaga {
+            background-image: url("flaga.PNG");
+            background-size: cover;
+        }
+
+        .pytajnik {
+            background-image: url("pyt.PNG");
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        let ileBomb = 10
+        document.addEventListener("contextmenu", function (event) {
+            event.preventDefault()
+        })
+        let gameArray = []
+        function init() {
+            const container = document.createElement("div");
+            container.id = "container";
+            const txt = document.createTextNode("Wpisz rozmiar planszy: ");
+            const input = document.createElement("input");
+            input.id = 'rozmiar'
+            input.value = 10
+            const button = document.createElement("button");
+            button.innerText = "GENERUJ"
+            button.onclick = () => {
+                if (!isNaN(input.value)) {
+                    gameArray = [];
+                    document.getElementById("container").innerHTML = ""
+                    generateArray(input.value);
+                }
+                else alert("wpisz liczbę");
+            }
+            document.body.append(txt, input, button, container);
+        }
+        function generateArray(gridSize) {
+            for (let i = 0; i < gridSize; i++) {
+                gameArray[i] = []
+                for (let j = 0; j < gridSize; j++) {
+                    gameArray[i][j] = 0
+                }
+            }
+            shuffleBombs(gridSize, ileBomb); // wartosc z inputa
+        }
+        function shuffleBombs(gridSize, bombCount) {
+            let bombsGenerated = 0;
+            while (bombsGenerated < bombCount) {
+                const x = Math.floor(Math.random() * gridSize);
+                const y = Math.floor(Math.random() * gridSize);
+                if (gameArray[y][x] == 0) {
+                    gameArray[y][x] = 1;
+                    bombsGenerated++;
+                }
+            }
+            generateTable()
+
+        }
+        function generateTable() {
+            const table = document.createElement("table");
+            table.border = "1";
+            for (let i = 0; i < gameArray.length; i++) {
+                const tr = document.createElement("tr")
+                for (let j = 0; j < gameArray[i].length; j++) {
+                    const td = document.createElement("td");
+                    td.setAttribute("data-x", j);
+                    td.setAttribute("data-y", i);
+                    td.className = "cover";
+
+                    td.addEventListener("mouseup", function (event) {
+                        const x = parseInt(this.dataset.x)
+                        const y = parseInt(this.dataset.y)
+                        let clickedCell = document.querySelector(`[data-x="${x}"][data-y="${y}"]`)
+
+                        if (event.button == 0 && !(clickedCell.classList.contains("flaga") || clickedCell.classList.contains("pytajnik"))) {
+                            open(x, y)
+                            checkWin()
+
+                        }
+                        else if (event.button == 2) {
+                            if (clickedCell.className == "cover" || clickedCell.className == "flaga" || clickedCell.className == "pytajnik") {
+                                if (clickedCell.classList.contains("cover")) {
+                                    clickedCell.classList.remove();
+                                    clickedCell.className = "flaga";
+                                }
+                                else if (clickedCell.classList.contains("flaga")) {
+                                    clickedCell.classList.remove();
+                                    clickedCell.className = "pytajnik";
+                                }
+                                else {
+                                    clickedCell.classList.remove();
+                                    clickedCell.className = "cover";
+                                }
+                            }
+                        }
+                    })
+                    tr.append(td);
+                }
+                table.append(tr);
+            }
+            document.getElementById("container").append(table)
+
+        }
+        function uncoverCell(x, y) {
+            let clickedCell = document.querySelector(`[data-x="${x}"][data-y="${y}"]`)
+            clickedCell.classList.remove("cover");
+            if (getCellValue(x, y) == 0) {
+                clickedCell.innerHTML = ""
+            }
+            else {
+                clickedCell.innerHTML = getCellValue(x, y)
+            }
+        }
+        function open(x, y) {
+            let clickedCell = document.querySelector(`[data-x="${x}"][data-y="${y}"]`)
+            if (gameArray[x][y] == 1) {
+                for (let i = 0; i < gameArray.length; i++) {
+                    for (let j = 0; j < gameArray[i].length; j++) {
+                        if (gameArray[i][j] == 1) {
+                            document.querySelector(`[data-x="${i}"][data-y="${j}"]`).classList.remove();
+                            document.querySelector(`[data-x="${i}"][data-y="${j}"]`).className = "pbomba";
+                        }
+                    }
+                }
+                clickedCell.classList.remove();
+                clickedCell.className = "bomba";
+                alert("Przegrałeś!")
+                document.querySelector("#container table").style.pointerEvents = "none";
+            }
+            else {
+                if (getCellValue(x, y) == 0) {
+                    for (let i = x - 1; i <= x + 1; i++) {
+                        for (let j = y - 1; j <= y + 1; j++) {
+                            let neighbourhoodCell = document.querySelector(`[data-x="${i}"][data-y="${j}"]`)
+                            if (gameArray[i]?.[j] == 0) {
+                                if (getCellValue(i, j) == 0 && neighbourhoodCell.classList.contains("cover")) {
+                                    uncoverCell(i, j)
+                                    open(i, j)
+                                }
+                                else {
+                                    uncoverCell(i, j)
+                                }
+                            }
+                        }
+                    }
+                }
+                else {
+                    uncoverCell(x, y)
+
+                }
+            }
+        }
+        function getCellValue(x, y) {
+            let counter = 0;
+
+            for (let i = x - 1; i <= x + 1; i++) {
+                for (let j = y - 1; j <= y + 1; j++) {
+                    if (gameArray[i]?.[j] == 1) counter++;
+                }
+            }
+            return counter
+        }
+        function checkWin() {
+            let puste = document.getElementsByTagName("td").length - ileBomb;
+            console.log(puste);
+            let ukryte = document.querySelectorAll(".cover, .flaga, .pytajnik").length;
+            let odkryte = document.getElementsByTagName("td").length - ukryte;
+            let bomby = document.getElementsByClassName("flaga").length;
+            if (odkryte == puste && bomby == ileBomb) {
+                alert("wygrałeś");
+                document.querySelector("#container table").style.pointerEvents = "none";
+            };
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
