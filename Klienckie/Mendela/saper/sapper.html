@@ -96,20 +96,6 @@
         function init() {
             const container = document.createElement("div");
             container.id = "container";
-            // const Width = document.createTextNode("Width: ");
-            // const inputWidth = document.createElement("input");
-            // const Mines = document.createTextNode("Mines: ");
-            // const inputMines = document.createElement("input");
-            // const br = document.createElement("br")
-            // const br2 = document.createElement("br")
-            // const br3 = document.createElement("br")
-
-            // inputHeight.id = 'wysokosc'
-            // inputHeight.value = 10
-            // inputWidth.id = 'szerokosc'
-            // inputWidth.value = 10
-            // inputMines.id = 'miny'
-            // inputMines.value = 10
             const button = document.createElement("button");
             const br = document.createElement("br")
             button.innerText = "GENERUJ"
@@ -117,17 +103,6 @@
                 let height = document.getElementById("wysokosc").value
                 let width = document.getElementById("szerokosc").value
                 let mines = document.getElementById("miny").value
-                // if (!isNaN(inputHeight.value) && !isNaN(inputWidth.value) && !isNaN(inputMines.value)) {
-                //     if (inputMines.value > inputHeight.value * inputWidth.value) {
-                //         alert("Podaj prawidłową wartość dla min")
-                //     } else {
-                //         ileBomb = inputMines.value
-                //         gameArray = [];
-                //         document.getElementById("container").innerHTML = ""
-                //         generateArray(inputHeight.value, inputWidth.value);
-                //     }
-                // }
-                // else alert("wpisz liczby");
                 if (!isNaN(height) && !isNaN(width) && !isNaN(mines)) {
                     if (height >= 0 && width >= 0 && mines >= 0) {
                         if (mines > height * width) {
@@ -145,7 +120,6 @@
                 }
                 else alert("wpisz liczby");
             }
-            // document.body.append(Height, inputHeight, br, Width, inputWidth, br2, Mines, inputMines, br3, button, container);
             document.body.append(button, br, container);
 
         }
@@ -156,7 +130,7 @@
                     gameArray[x][y] = 0
                 }
             }
-            shuffleBombs(height, width, ileBomb); // wartosc z inputa
+            shuffleBombs(height, width, ileBomb);
         }
         function shuffleBombs(height, width, bombCount) {
             let bombsGenerated = 0;
