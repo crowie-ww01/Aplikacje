@@ -88,6 +88,8 @@
         <input type="number" name="" id="miny">
     </div>
     <script>
+        let czas = null;
+        let timer = 0
         let ileBomb = 0
         document.addEventListener("contextmenu", function (event) {
             event.preventDefault()
@@ -96,10 +98,19 @@
         function init() {
             const container = document.createElement("div");
             container.id = "container";
+            const dynamic = document.createElement("div");
+            dynamic.id = "dynamic";
             const button = document.createElement("button");
             const br = document.createElement("br")
             button.innerText = "GENERUJ"
             button.onclick = () => {
+                clearInterval(czas);
+                timer = 0;
+                czas = setInterval(() => {
+                    timer++;
+                    const licznik = document.getElementById("czasGry");
+                    if (licznik) licznik.textContent = `Grasz: ${timer}[s]`;
+                }, 1000);
                 let height = document.getElementById("wysokosc").value
                 let width = document.getElementById("szerokosc").value
                 let mines = document.getElementById("miny").value
@@ -120,7 +131,7 @@
                 }
                 else alert("wpisz liczby");
             }
-            document.body.append(button, br, container);
+            document.body.append(button, br, dynamic, container);
 
         }
         function generateArray(height, width) {
@@ -142,8 +153,27 @@
                     bombsGenerated++;
                 }
             }
+            generateDynamic(timer)
             generateTable()
 
+        }
+        function generateDynamic(time) {
+            document.getElementById("dynamic").innerHTML = ""
+            const bombsLeft = document.createElement("p")
+            const gameTime = document.createElement("p")
+            bombsLeft.innerHTML = `Pozostało bomb: ${ileBomb}`
+            bombsLeft.id = "zostaloBomb";
+
+            gameTime.id = "czasGry";
+            gameTime.innerHTML = `Grasz: ${time}[s]`
+
+            document.getElementById("dynamic").append(bombsLeft, gameTime)
+        }
+        function updateBombsLeft() {
+            const ile = document.getElementById("zostaloBomb");
+            if (!ile) return;
+            const flags = document.querySelectorAll("td.flaga").length;
+            ile.textContent = `Pozostało bomb: ${ileBomb - flags}`;
         }
         function generateTable() {
             const table = document.createElement("table");
@@ -182,6 +212,7 @@
                                     clickedCell.className = "cover";
                                 }
                             }
+                            updateBombsLeft()
                         }
                     })
                     tr.append(td);
@@ -214,6 +245,8 @@
                 }
                 clickedCell.classList.remove();
                 clickedCell.className = "bomba";
+                clearInterval(czas);
+
                 alert("Przegrałeś!")
                 document.querySelector("#container table").style.pointerEvents = "none";
             }
@@ -255,6 +288,7 @@
             let odkryte = document.getElementsByTagName("td").length - ukryte;
             let bomby = document.getElementsByClassName("flaga").length;
             if (odkryte == puste && bomby == ileBomb) {
+                clearInterval(czas);
                 alert("wygrałeś");
                 document.querySelector("#container table").style.pointerEvents = "none";
             };
