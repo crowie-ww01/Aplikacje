@@ -163,7 +163,7 @@
 
                         if (event.button == 0 && !(clickedCell.classList.contains("flaga") || clickedCell.classList.contains("pytajnik"))) {
                             open(x, y)
-                            checkWin()
+                            setTimeout(() => checkWin(), 50);
 
                         }
                         else if (event.button == 2) {
@@ -171,6 +171,7 @@
                                 if (clickedCell.classList.contains("cover")) {
                                     clickedCell.classList.remove();
                                     clickedCell.className = "flaga";
+                                    setTimeout(() => checkWin(), 50);
                                 }
                                 else if (clickedCell.classList.contains("flaga")) {
                                     clickedCell.classList.remove();
@@ -235,13 +236,11 @@
                 }
                 else {
                     uncoverCell(x, y)
-
                 }
             }
         }
         function getCellValue(x, y) {
             let counter = 0;
-
             for (let i = x - 1; i <= x + 1; i++) {
                 for (let j = y - 1; j <= y + 1; j++) {
                     if (gameArray[i]?.[j] == 1) counter++;
